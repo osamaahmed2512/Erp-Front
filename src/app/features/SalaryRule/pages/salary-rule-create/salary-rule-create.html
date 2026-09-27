@@ -1,0 +1,14 @@
+<app-create-page
+  entityName="Salary Rule"
+  [isSaving]="isSaving"
+  (saveEvent)="save()"
+  (cancelEvent)="cancel()">
+
+  <app-salary-rule-form
+    [form]="ruleForm"
+    [isSuperAdmin]="isSuperAdmin"
+    [companies]="companies"
+    [categories]="categories"
+    [workEntryTypes]="workEntryTypes" />
+
+</app-create-page>

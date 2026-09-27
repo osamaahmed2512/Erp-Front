@@ -141,6 +141,21 @@ export const routes: Routes = [
         loadComponent: () => import('./features/SalaryStructure/pages/salary-structure-update/salary-structure-update').then(m => m.SalaryStructureUpdate)
       },
       {
+        path: 'salary-rule',
+        canActivate: [permissionGuard], data: { permission: 'SalaryRules.View' },
+        loadComponent: () => import('./features/SalaryRule/pages/salary-rule-list/salary-rule-list').then(m => m.SalaryRuleList)
+      },
+      {
+        path: 'salary-rule/add',
+        canActivate: [permissionGuard], data: { permission: 'SalaryRules.Create' },
+        loadComponent: () => import('./features/SalaryRule/pages/salary-rule-create/salary-rule-create').then(m => m.SalaryRuleCreate)
+      },
+      {
+        path: 'salary-rule/update/:id',
+        canActivate: [permissionGuard], data: { permission: 'SalaryRules.Edit' },
+        loadComponent: () => import('./features/SalaryRule/pages/salary-rule-update/salary-rule-update').then(m => m.SalaryRuleUpdate)
+      },
+      {
         path: 'employee',
         canActivate: [permissionGuard], data: { permission: 'Employees.View' },
         loadComponent: () => import('./features/Employee/pages/employee-list/employee-list').then(m => m.EmployeeList)
