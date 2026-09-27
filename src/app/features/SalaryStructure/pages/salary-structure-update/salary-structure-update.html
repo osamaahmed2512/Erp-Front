@@ -4,4 +4,10 @@
     [isSuperAdmin]="isSuperAdmin"
     [companies]="companies"
     [structureTypes]="structureTypes" />
+
+  @if (structureCompanyId) {
+    <div class="mt-6 pt-5 border-t border-slate-200">
+      <app-salary-structure-rules-panel [structureId]="id" [companyId]="structureCompanyId" />
+    </div>
+  }
 </app-update-page>

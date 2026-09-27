@@ -11,10 +11,11 @@ import { AccessStore } from '../../../../Core/services/access-store.service';
 import { DepartementService } from '../../../../Core/services/departement-service';
 import { DropDownDto } from '../../../../shared/Models/drop-down-dto';
 import { UpdateSalaryStructure } from '../../models/update-salary-structure';
+import { SalaryStructureRulesPanel } from '../../components/salary-structure-rules-panel/salary-structure-rules-panel';
 
 @Component({
   selector: 'app-salary-structure-update',
-  imports: [UpdatePageComponent, SalaryStructureForm],
+  imports: [UpdatePageComponent, SalaryStructureForm, SalaryStructureRulesPanel],
   templateUrl: './salary-structure-update.html',
 })
 export class SalaryStructureUpdate implements OnInit, OnDestroy {
@@ -23,8 +24,9 @@ export class SalaryStructureUpdate implements OnInit, OnDestroy {
   companies: DropDownDto[] = [];
   structureTypes: DropDownDto[] = [];
   structureForm!: FormGroup;
+  structureCompanyId = '';
 
-  private id = '';
+  id = '';
   private loaded = false;
   private readonly destroy$ = new Subject<void>();
 
@@ -84,6 +86,7 @@ export class SalaryStructureUpdate implements OnInit, OnDestroy {
           { emitEvent: false }
         );
         this.loaded = true;
+        this.structureCompanyId = data.companyId;
         this.loadStructureTypes(data.companyId);
       },
       error: (error) => this.toastr.error(error.error?.message || 'Unable to load salary structure.'),
