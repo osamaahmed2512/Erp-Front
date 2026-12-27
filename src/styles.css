@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "@ng-select/ng-select/themes/default.theme.css";
 
 @tailwind base;
 @tailwind components;
@@ -27,4 +28,34 @@
   .sidebar-scroll::-webkit-scrollbar-thumb:hover {
     @apply bg-slate-500;
   }
+}
+
+/* ng-select: match the look of the other form fields */
+:root {
+  --ng-select-height: 38px;
+  --ng-select-border: theme('colors.slate.200');
+  --ng-select-border-radius: theme('borderRadius.lg');
+  --ng-select-highlight: theme('colors.indigo.500');
+  --ng-select-box-shadow: 0 0 0 2px theme('colors.indigo.500 / 20%');
+  --ng-select-container-hover-shadow: none;
+  --ng-select-value-padding-left: 12px;
+  --ng-select-primary-text: theme('colors.slate.900');
+  --ng-select-input-text: theme('colors.slate.900');
+  --ng-select-placeholder: theme('colors.slate.400');
+  --ng-select-dropdown-border: theme('colors.slate.200');
+  --ng-select-dropdown-option-text: theme('colors.slate.900');
+  --ng-select-selected: theme('colors.indigo.50');
+  --ng-select-selected-text: theme('colors.slate.900');
+  --ng-select-marked: theme('colors.slate.100');
+  --ng-select-marked-text: theme('colors.slate.900');
+}
+
+.ng-select,
+.ng-dropdown-panel {
+  @apply text-sm;
+}
+
+/* Keep the search text vertically centred at the smaller font size */
+.ng-select.ng-select-single .ng-select-container .ng-value-container .ng-input {
+  top: 8px;
 }

@@ -10,6 +10,7 @@ import { AccessStore } from '../../../../Core/services/access-store.service';
 import { DepartementService } from '../../../../Core/services/departement-service';
 import { DropDownDto } from '../../../../shared/Models/drop-down-dto';
 import { UpdateSalaryRuleCategory } from '../../models/update-salary-rule-category';
+import { SalaryRuleCategoryType } from '../../models/salary-rule-category-options';
 
 @Component({
   selector: 'app-salary-rule-category-update',
@@ -51,6 +52,7 @@ export class SalaryRuleCategoryUpdate implements OnInit, OnDestroy {
     this.categoryForm = new FormGroup({
       name: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(150)] }),
       code: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(50)] }),
+      type: new FormControl<SalaryRuleCategoryType>(SalaryRuleCategoryType.Earning, { nonNullable: true, validators: [Validators.required] }),
       isActive: new FormControl(true, { nonNullable: true }),
       companyId: new FormControl('', this.isSuperAdmin ? [Validators.required] : []),
     });
@@ -61,7 +63,7 @@ export class SalaryRuleCategoryUpdate implements OnInit, OnDestroy {
       next: (response) => {
         const data = response.data;
         this.categoryForm.patchValue(
-          { name: data.name, code: data.code, companyId: data.companyId, isActive: data.isActive },
+          { name: data.name, code: data.code, type: data.type, companyId: data.companyId, isActive: data.isActive },
           { emitEvent: false }
         );
       },

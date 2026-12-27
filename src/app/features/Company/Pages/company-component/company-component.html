@@ -18,6 +18,7 @@
     [hasPreviousPage]="hasPreviousPage"
     [hasNextPage]="hasNextPage"
     [loading]="loading"
+    [showView]="false"
     [showEdit]="access.can('Companies.Edit')"
     [showDelete]="access.can('Companies.Delete')"
     (pageChange)="onPageChange($event)"

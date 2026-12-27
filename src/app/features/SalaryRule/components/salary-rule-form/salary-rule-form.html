@@ -71,9 +71,12 @@
         >
           <option value="">Select Category</option>
           @for (category of categories; track category.id) {
-            <option [value]="category.id">{{ category.name }}</option>
+            <option [value]="category.id">{{ category.name }} — {{ typeLabel(category.type) }}</option>
           }
         </select>
+        @if (selectedCategoryType) {
+          <span class="text-xs text-slate-500">This rule will be: {{ selectedCategoryType }}</span>
+        }
         <app-validation-message [control]="form.get('categoryId')"></app-validation-message>
       </div>
 
@@ -96,7 +99,7 @@
       <!-- Work entry type -->
       <div class="flex flex-col gap-1">
         <label for="ruleWorkEntryType" class="text-xs font-medium text-slate-600">
-          Work Entry Type
+          Work Entry Type @if (isWorkEntry) { <span class="text-red-500">*</span> }
         </label>
         <select
           id="ruleWorkEntryType"
@@ -104,11 +107,12 @@
           class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-900
                  focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors cursor-pointer"
         >
-          <option value="">None</option>
+          <option value="">{{ isWorkEntry ? 'Select Work Entry Type' : 'None' }}</option>
           @for (type of workEntryTypes; track type.id) {
             <option [value]="type.id">{{ type.name }}</option>
           }
         </select>
+        <app-validation-message [control]="form.get('workEntryTypeId')"></app-validation-message>
       </div>
 
       <!-- Calculation type -->
@@ -180,6 +184,45 @@
           >
             <option [ngValue]="null">Select Base</option>
             @for (option of percentageBases; track option.value) {
+              <option [ngValue]="option.value">{{ option.label }}</option>
+            }
+          </select>
+          <app-validation-message [control]="form.get('percentageBase')"></app-validation-message>
+        </div>
+      }
+
+      @if (isWorkEntry) {
+        <!-- Rate % (reuses Percentage) -->
+        <div class="flex flex-col gap-1">
+          <label for="ruleRatePercent" class="text-xs font-medium text-slate-600">
+            Rate % <span class="text-red-500">*</span>
+          </label>
+          <input
+            id="ruleRatePercent"
+            type="number"
+            min="0"
+            step="0.0001"
+            formControlName="percentage"
+            placeholder="e.g. 150 for 1.5x overtime"
+            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-900 placeholder-slate-400
+                   focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors"
+          />
+          <app-validation-message [control]="form.get('percentage')"></app-validation-message>
+        </div>
+
+        <!-- Rate base (reuses PercentageBase, restricted to Hourly/Daily Rate) -->
+        <div class="flex flex-col gap-1">
+          <label for="ruleRateBase" class="text-xs font-medium text-slate-600">
+            Rate Base <span class="text-red-500">*</span>
+          </label>
+          <select
+            id="ruleRateBase"
+            formControlName="percentageBase"
+            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-900
+                   focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors cursor-pointer"
+          >
+            <option [ngValue]="null">Select Rate Base</option>
+            @for (option of workEntryRateBases; track option.value) {
               <option [ngValue]="option.value">{{ option.label }}</option>
             }
           </select>

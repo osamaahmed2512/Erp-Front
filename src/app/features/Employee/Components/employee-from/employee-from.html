@@ -86,7 +86,7 @@
                     Nationality <span class="text-red-500">*</span>
                 </label>
 
-                <select formControlName="nationalityId"
+                <!-- <select formControlName="nationalityId"
                     class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-900
                     focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors cursor-pointer">
 
@@ -98,7 +98,12 @@
                     </option>
                     }
 
-                </select>
+                </select> -->
+                <ng-select [items]="nationalities" bindLabel="name" bindValue="id" formControlName="nationalityId"
+                    [searchable]="true" [clearable]="true"  placeholder="Search or select nationality"
+                    notFoundText="No nationality found">
+
+                </ng-select>
                 <app-validation-message [control]="form.get('nationalityId')">
                 </app-validation-message>
             </div>
@@ -198,25 +203,55 @@
                     Status <span class="text-red-500">*</span>
                 </label>
 
-                <select formControlName="status"
-                    [disabled]="true"
+                <select formControlName="status" [disabled]="true"
                     class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-900
                     focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors cursor-pointer">
 
                     <option [ngValue]="null">Created</option>
                     <option [ngValue]="0">Created</option>
                     <option [ngValue]="1">Active</option>
-                    <option [ngValue]="2">OnLeave</option>       
-                    <option [ngValue]="3">Suspended</option>       
-                    <option [ngValue]="4">Resigned</option>       
-                    <option [ngValue]="5">Terminated</option>       
-                    <option [ngValue]="6">Retired</option>       
+                    <option [ngValue]="2">OnLeave</option>
+                    <option [ngValue]="3">Suspended</option>
+                    <option [ngValue]="4">Resigned</option>
+                    <option [ngValue]="5">Terminated</option>
+                    <option [ngValue]="6">Retired</option>
                 </select>
                 <app-validation-message [control]="form.get('gender')">
                 </app-validation-message>
             </div>
-
-
+            <!-- Hiring Date -->
+            <div class="flex flex-col gap-1">
+                <label class="text-xs font-medium text-slate-600">
+                    Hiring Date <span class="text-red-500">*</span>
+                </label>
+                <input type="date" formControlName="hiringDate"
+                    class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-900
+                    focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors">
+                <app-validation-message [control]="form.get('hiringDate')">
+                </app-validation-message>
+            </div>
+            <!-- Contact number -->
+            <div class="flex flex-col gap-1">
+                <label class="text-xs font-medium text-slate-600">
+                    Contact Number
+                </label>
+                <input type="text" formControlName="emergencyContact" placeholder="Enter emergencyContact"
+                    class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-900 placeholder-slate-400
+                    focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors">
+                <app-validation-message [control]="form.get('emergencyContact')">
+                </app-validation-message>
+            </div>
+            <!-- IBAN -->
+            <div class="flex flex-col gap-1">
+                <label class="text-xs font-medium text-slate-600">
+                    IBAN
+                </label>
+                <input type="text" formControlName="iban" placeholder="Enter IBAN number"
+                    class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-900 placeholder-slate-400
+                    focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors">
+                <app-validation-message [control]="form.get('iban')">
+                </app-validation-message>
+            </div>
         </div>
     </div>
 

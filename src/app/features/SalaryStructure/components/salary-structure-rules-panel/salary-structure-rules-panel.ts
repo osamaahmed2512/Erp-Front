@@ -2,9 +2,13 @@ import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
-import { DropDownDto } from '../../../../shared/Models/drop-down-dto';
 import { SalaryStructureRuleService } from '../../Services/salary-structure-rule.service';
-import { SalaryStructureRule } from '../../models/salary-structure-rule';
+import { AvailableSalaryRule, SalaryStructureRule } from '../../models/salary-structure-rule';
+import {
+  SalaryRuleCategoryType,
+  categoryTypeBadgeClass,
+  categoryTypeLabel,
+} from '../../../SalaryRuleCategory/models/salary-rule-category-options';
 import {
   CALCULATION_TYPE_OPTIONS,
   PERCENTAGE_BASE_OPTIONS,
@@ -21,7 +25,7 @@ export class SalaryStructureRulesPanel implements OnChanges {
   @Input({ required: true }) companyId!: string;
 
   assigned: SalaryStructureRule[] = [];
-  available: DropDownDto[] = [];
+  available: AvailableSalaryRule[] = [];
   selectedRuleId = '';
   loading = false;
   saving = false;
@@ -68,6 +72,14 @@ export class SalaryStructureRulesPanel implements OnChanges {
       return `${rule.percentage}% of ${base}`;
     }
     return '-';
+  }
+
+  typeLabel(type: SalaryRuleCategoryType): string {
+    return categoryTypeLabel(type);
+  }
+
+  typeBadgeClass(type: SalaryRuleCategoryType): string {
+    return categoryTypeBadgeClass(categoryTypeLabel(type));
   }
 
   calculationLabel(rule: SalaryStructureRule): string {

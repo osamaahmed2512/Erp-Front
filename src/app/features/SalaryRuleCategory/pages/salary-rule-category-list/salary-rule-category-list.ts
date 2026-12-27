@@ -10,6 +10,7 @@ import { PaginatedResponse } from '../../../../shared/Models/paginated-response'
 import { AccessStore } from '../../../../Core/services/access-store.service';
 import { SalaryRuleCategoryService } from '../../Services/salary-rule-category.service';
 import { GetSalaryRuleCategory } from '../../models/get-salary-rule-category';
+import { categoryTypeBadgeClass, categoryTypeLabel } from '../../models/salary-rule-category-options';
 
 @Component({
   selector: 'app-salary-rule-category-list',
@@ -23,7 +24,7 @@ export class SalaryRuleCategoryList implements OnInit, OnDestroy {
   hasPreviousPage = false;
   hasNextPage = false;
   loading = false;
-  data: GetSalaryRuleCategory[] = [];
+  data: (GetSalaryRuleCategory & { typeLabel: string })[] = [];
   searchTerm = '';
   selectedCompanyId = '';
 
@@ -34,6 +35,7 @@ export class SalaryRuleCategoryList implements OnInit, OnDestroy {
     { key: 'id', label: 'ID', hidden: true },
     { key: 'name', label: 'Name' },
     { key: 'code', label: 'Code' },
+    { key: 'typeLabel', label: 'Type', badge: true, badgeClass: categoryTypeBadgeClass },
     { key: 'companyName', label: 'Company Name' },
     { key: 'status', label: 'Status' },
   ];
@@ -68,7 +70,7 @@ export class SalaryRuleCategoryList implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response: PaginatedResponse<GetSalaryRuleCategory>) => {
-          this.data = response.data;
+          this.data = response.data.map((x) => ({ ...x, typeLabel: categoryTypeLabel(x.type) }));
           this.totalItems = response.totalCount;
           this.pageSize = response.pageSize;
           this.currentPage = response.pageIndex;

@@ -43,6 +43,26 @@
         </app-validation-message>
       </div>
 
+      <!-- Type: decides whether the category's rules add or deduct -->
+      <div class="flex flex-col gap-1">
+        <label for="categoryType" class="text-xs font-medium text-slate-600">
+          Type <span class="text-red-500">*</span>
+        </label>
+
+        <select
+          id="categoryType"
+          formControlName="type"
+          class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-900
+                 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors cursor-pointer"
+        >
+          @for (option of typeOptions; track option.value) {
+            <option [ngValue]="option.value">{{ option.label }}</option>
+          }
+        </select>
+
+        <span class="text-xs text-slate-500">{{ selectedTypeHint }}</span>
+      </div>
+
       <!-- Company: Super Admin only -->
       @if (isSuperAdmin) {
         <div class="flex flex-col gap-1">

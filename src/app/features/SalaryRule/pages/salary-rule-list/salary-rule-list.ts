@@ -15,8 +15,10 @@ import {
   PERCENTAGE_BASE_OPTIONS,
   SalaryRuleCalculationType,
 } from '../../models/salary-rule-options';
+import { categoryTypeBadgeClass, categoryTypeLabel } from '../../../SalaryRuleCategory/models/salary-rule-category-options';
 
 interface SalaryRuleRow extends GetSalaryRule {
+  typeLabel: string;
   calculation: string;
   value: string;
   workEntry: string;
@@ -47,6 +49,7 @@ export class SalaryRuleList implements OnInit, OnDestroy {
     { key: 'name', label: 'Name' },
     { key: 'code', label: 'Code' },
     { key: 'categoryName', label: 'Category' },
+    { key: 'typeLabel', label: 'Type', badge: true, badgeClass: categoryTypeBadgeClass },
     { key: 'calculation', label: 'Calculation' },
     { key: 'value', label: 'Value' },
     { key: 'workEntry', label: 'Work Entry Type' },
@@ -108,9 +111,17 @@ export class SalaryRuleList implements OnInit, OnDestroy {
       value = rule.fixedAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     } else if (rule.calculationType === SalaryRuleCalculationType.Percentage && rule.percentage !== null) {
       value = `${rule.percentage}% of ${baseLabel}`;
+    } else if (rule.calculationType === SalaryRuleCalculationType.WorkEntry && rule.percentage !== null) {
+      value = `${rule.percentage}% of ${baseLabel}`;
     }
 
-    return { ...rule, calculation, value, workEntry: rule.workEntryTypeName ?? '-' };
+    return {
+      ...rule,
+      typeLabel: categoryTypeLabel(rule.categoryType),
+      calculation,
+      value,
+      workEntry: rule.workEntryTypeName ?? '-',
+    };
   }
 
   onAdd(): void {

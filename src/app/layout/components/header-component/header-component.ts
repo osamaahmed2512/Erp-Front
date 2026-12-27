@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router, NavigationEnd } from '@angular/router';
-import { Bell, ChevronRight, LogOut } from 'lucide-angular';
+import { Bell, ChevronRight, LogOut ,Globe} from 'lucide-angular';
 import { LucideAngularModule } from 'lucide-angular/src/icons';
 import { filter } from 'rxjs/operators';
 import { TokenService } from '../../../Core/services/token.service';
 import { AccessStore } from '../../../Core/services/access-store.service';
+import { LanguageService } from '../../../Core/services/language.service';
 
 interface Breadcrumb {
   label: string;
@@ -20,7 +21,7 @@ interface Breadcrumb {
   styleUrl: './header-component.css',
 })
 export class HeaderComponent implements OnInit {
-  icons = { Bell, ChevronRight, LogOut };
+  icons = { Bell, ChevronRight, LogOut,Globe };
   breadcrumbs: Breadcrumb[] = [];
 
   private readonly crumbMap: Record<string, Breadcrumb[]> = {
@@ -54,12 +55,16 @@ export class HeaderComponent implements OnInit {
       { label: 'Working Schedules', route: '/working-schedule' }, { label: 'Create' },
     ],
   };
-
+  currentLanguage: 'ar' | 'en' = 'en';
   constructor(
     private readonly router: Router,
     private readonly tokenService: TokenService,
-    private readonly accessStore: AccessStore
-  ) {}
+    private readonly accessStore: AccessStore,
+    private langService:LanguageService
+  ) {
+     this.currentLanguage= this.langService.getlanguage() as 'ar'|'en'
+  }
+
 
   logout(): void {
     this.accessStore.clear();
@@ -97,5 +102,12 @@ export class HeaderComponent implements OnInit {
       return;
     }
     this.breadcrumbs = [];
+  }
+    toggleLanguage(): void {
+    const newLanguage = this.currentLanguage === 'en' ? 'ar' : 'en';
+
+    this.langService.setLanguage(newLanguage);
+
+    this.currentLanguage = newLanguage;
   }
 }

@@ -8,6 +8,8 @@ export interface EmploymentAssignmentDto {
   positionName: string;
   managerId: string | null;
   managerName: string | null;
+  workingScheduleId: string | null;
+  workingScheduleName: string | null;
   effectiveFrom: string;
   effectiveTo: string | null;
 }

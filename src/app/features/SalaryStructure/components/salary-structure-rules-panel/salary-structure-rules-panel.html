@@ -15,7 +15,7 @@
       >
         <option value="">{{ available.length === 0 ? 'No rules available' : 'Select a rule' }}</option>
         @for (rule of available; track rule.id) {
-          <option [value]="rule.id">{{ rule.name }}</option>
+          <option [value]="rule.id">{{ rule.name }} — {{ typeLabel(rule.categoryType) }}</option>
         }
       </select>
     </div>
@@ -41,6 +41,8 @@
           <tr>
             <th class="px-3 py-2 text-left">Seq</th>
             <th class="px-3 py-2 text-left">Rule</th>
+            <th class="px-3 py-2 text-left">Category</th>
+            <th class="px-3 py-2 text-left">Type</th>
             <th class="px-3 py-2 text-left">Calculation</th>
             <th class="px-3 py-2 text-left">Value</th>
             <th class="px-3 py-2 text-left">Status</th>
@@ -52,6 +54,12 @@
             <tr class="border-t border-slate-100">
               <td class="px-3 py-2">{{ rule.sequence }}</td>
               <td class="px-3 py-2">{{ rule.salaryRuleName }} <span class="text-slate-400">({{ rule.salaryRuleCode }})</span></td>
+              <td class="px-3 py-2">{{ rule.categoryName }}</td>
+              <td class="px-3 py-2">
+                <span class="px-2 py-0.5 rounded-full text-xs font-medium" [ngClass]="typeBadgeClass(rule.categoryType)">
+                  {{ typeLabel(rule.categoryType) }}
+                </span>
+              </td>
               <td class="px-3 py-2">{{ calculationLabel(rule) }}</td>
               <td class="px-3 py-2">{{ describeValue(rule) }}</td>
               <td class="px-3 py-2">{{ rule.status }}</td>

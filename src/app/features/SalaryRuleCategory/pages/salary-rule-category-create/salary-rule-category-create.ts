@@ -9,6 +9,7 @@ import { AccessStore } from '../../../../Core/services/access-store.service';
 import { DepartementService } from '../../../../Core/services/departement-service';
 import { DropDownDto } from '../../../../shared/Models/drop-down-dto';
 import { CreateSalaryRuleCategory } from '../../models/create-salary-rule-category';
+import { SalaryRuleCategoryType } from '../../models/salary-rule-category-options';
 
 @Component({
   selector: 'app-salary-rule-category-create',
@@ -39,6 +40,7 @@ export class SalaryRuleCategoryCreate implements OnInit {
     this.categoryForm = new FormGroup({
       name: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(150)] }),
       code: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(50)] }),
+      type: new FormControl<SalaryRuleCategoryType>(SalaryRuleCategoryType.Earning, { nonNullable: true, validators: [Validators.required] }),
       isActive: new FormControl(true, { nonNullable: true }),
       companyId: new FormControl('', this.isSuperAdmin ? [Validators.required] : []),
     });
@@ -69,6 +71,7 @@ export class SalaryRuleCategoryCreate implements OnInit {
     const dto: CreateSalaryRuleCategory = {
       name: this.categoryForm.get('name')!.value,
       code: this.categoryForm.get('code')!.value,
+      type: this.categoryForm.get('type')!.value,
       isActive: this.categoryForm.get('isActive')!.value,
       companyId,
     };

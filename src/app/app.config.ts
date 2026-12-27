@@ -6,6 +6,7 @@ import { lucideIconsProvider } from './shared/providers/lucide.provider';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from './Core/interceptors/auth-interceptor';
 import { provideToastr } from 'ngx-toastr';
+import { languageInterceptor } from './Core/interceptors/language-interceptor';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
@@ -13,7 +14,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(
       withInterceptors([
-        authInterceptor
+        authInterceptor,languageInterceptor
       ])
     ),
     lucideIconsProvider,

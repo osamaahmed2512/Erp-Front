@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { BriefcaseBusiness, Building2, CalendarDays, LucideAngularModule, Plus, UserRound } from 'lucide-angular';
+import { BriefcaseBusiness, Building2, CalendarDays, Clock, LucideAngularModule, Plus, UserRound } from 'lucide-angular';
 import { EmploymentAssignmentDto } from '../../model/employment-assignment-dto';
 
 @Component({
@@ -15,5 +15,5 @@ export class AssignmentSummary {
   @Input() loading = false;
   @Output() createAssignment = new EventEmitter<void>();
 
-  readonly icons = { BriefcaseBusiness, Building2, CalendarDays, Plus, UserRound };
+  readonly icons = { BriefcaseBusiness, Building2, CalendarDays, Clock, Plus, UserRound };
 }

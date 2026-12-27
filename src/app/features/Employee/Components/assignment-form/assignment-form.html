@@ -49,6 +49,16 @@
         </div>
 
         <div class="field">
+          <label for="assignment-working-schedule">Working Schedule</label>
+          <select id="assignment-working-schedule" formControlName="workingScheduleId">
+            <option [ngValue]="null">No working schedule</option>
+            @for (schedule of workingSchedules; track schedule.id) {
+              <option [value]="schedule.id">{{ schedule.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
           <label for="assignment-effective-date">Effective from <span>*</span></label>
           <input id="assignment-effective-date" type="date" formControlName="effectiveFrom">
           @if (form.controls.effectiveFrom.touched && form.controls.effectiveFrom.invalid) {

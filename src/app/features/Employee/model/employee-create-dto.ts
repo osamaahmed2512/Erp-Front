@@ -10,5 +10,8 @@ address:string,
 martielStatus:number,
 birthDate:Date,
 gender:number,
-status:number|null
+status:number|null,
+hiringDate:Date,
+iban:string,
+emergencyContact:string
 }

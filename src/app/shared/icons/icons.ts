@@ -1,4 +1,4 @@
-import {ListChecks , FilePenLine ,ArrowLeft, Lightbulb, Percent, LayoutDashboard, Users, UserPlus, CreditCard, Calendar, Building2, Bell, ArrowUpDown, UsersIcon, Pencil, ListFilter, Search, Ellipsis, TrendingUp, Clock, Settings, ChevronDown, ChevronRight, Network, Briefcase, BriefcaseBusiness, CalendarClock, ShieldCheck ,Layers, Tags, Wallet, Calculator} from 'lucide-angular';
+import {ListChecks , FilePenLine ,ArrowLeft, Lightbulb, Percent, LayoutDashboard, Users, UserPlus, CreditCard, Calendar, Building2, Bell, ArrowUpDown, UsersIcon, Pencil, ListFilter, Search, Ellipsis, TrendingUp, Clock, Settings, ChevronDown, ChevronRight, Network, Briefcase, BriefcaseBusiness, CalendarClock, ShieldCheck ,Layers, Tags, Wallet, Calculator,Globe} from 'lucide-angular';
 
 export const APP_ICONS = {
   LayoutDashboard,
@@ -31,5 +31,6 @@ export const APP_ICONS = {
   Layers,
   Tags,
   Wallet,
-  Calculator
+  Calculator,
+  Globe
 };

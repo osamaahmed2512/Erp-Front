@@ -21,18 +21,22 @@ export function buildSalaryRuleForm(isSuperAdmin: boolean): FormGroup {
     const fixed = form.controls['fixedAmount'];
     const percentage = form.controls['percentage'];
     const base = form.controls['percentageBase'];
+    const workEntryType = form.controls['workEntryTypeId'];
+    // Percentage/PercentageBase are shared by Percentage and WorkEntry ("Rate %" / rate base).
+    const usesPercentageFields = type === SalaryRuleCalculationType.Percentage || type === SalaryRuleCalculationType.WorkEntry;
 
     fixed.setValidators(type === SalaryRuleCalculationType.FixedAmount ? [Validators.required, Validators.min(0.01)] : []);
-    percentage.setValidators(type === SalaryRuleCalculationType.Percentage ? [Validators.required, Validators.min(0.0001), Validators.max(1000)] : []);
-    base.setValidators(type === SalaryRuleCalculationType.Percentage ? [Validators.required] : []);
+    percentage.setValidators(usesPercentageFields ? [Validators.required, Validators.min(0.0001), Validators.max(1000)] : []);
+    base.setValidators(usesPercentageFields ? [Validators.required] : []);
+    workEntryType.setValidators(type === SalaryRuleCalculationType.WorkEntry ? [Validators.required] : []);
 
     if (type !== SalaryRuleCalculationType.FixedAmount) fixed.setValue(null, { emitEvent: false });
-    if (type !== SalaryRuleCalculationType.Percentage) {
+    if (!usesPercentageFields) {
       percentage.setValue(null, { emitEvent: false });
       base.setValue(null, { emitEvent: false });
     }
 
-    [fixed, percentage, base].forEach((c) => c.updateValueAndValidity({ emitEvent: false }));
+    [fixed, percentage, base, workEntryType].forEach((c) => c.updateValueAndValidity({ emitEvent: false }));
   };
 
   form.controls['calculationType'].valueChanges.subscribe((type) => applyCalculationType(Number(type)));
@@ -44,6 +48,7 @@ export function buildSalaryRuleForm(isSuperAdmin: boolean): FormGroup {
 export function toSalaryRulePayload(form: FormGroup, companyId: string): SalaryRule & { companyId: string } {
   const raw = form.getRawValue();
   const type = Number(raw.calculationType) as SalaryRuleCalculationType;
+  const usesPercentageFields = type === SalaryRuleCalculationType.Percentage || type === SalaryRuleCalculationType.WorkEntry;
 
   return {
     name: raw.name.trim(),
@@ -52,8 +57,8 @@ export function toSalaryRulePayload(form: FormGroup, companyId: string): SalaryR
     sequence: Number(raw.sequence),
     calculationType: type,
     fixedAmount: type === SalaryRuleCalculationType.FixedAmount ? Number(raw.fixedAmount) : null,
-    percentage: type === SalaryRuleCalculationType.Percentage ? Number(raw.percentage) : null,
-    percentageBase: type === SalaryRuleCalculationType.Percentage ? Number(raw.percentageBase) : null,
+    percentage: usesPercentageFields ? Number(raw.percentage) : null,
+    percentageBase: usesPercentageFields ? Number(raw.percentageBase) : null,
     workEntryTypeId: raw.workEntryTypeId || null,
     isActive: raw.isActive,
     companyId,

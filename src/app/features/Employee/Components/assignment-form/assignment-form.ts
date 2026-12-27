@@ -8,6 +8,7 @@ import { EmployeeListDto } from '../../model/employee-list-dto';
 import { EmploymentAssignmentDto } from '../../model/employment-assignment-dto';
 import { EmployeeService } from '../../services/employee-service';
 import { EmploymentAssignmentService } from '../../services/employment-assignment-service';
+import { WorkingScheduleService } from '../../../WorkingSchedule/services/working-schedule.service';
 
 @Component({
   selector: 'app-assignment-form',
@@ -26,6 +27,7 @@ export class AssignmentForm implements OnInit {
   departments: DropDownDto[] = [];
   positions: DropDownDto[] = [];
   managers: EmployeeListDto[] = [];
+  workingSchedules: DropDownDto[] = [];
   loadingOptions = true;
   loadingPositions = false;
   saving = false;
@@ -34,6 +36,7 @@ export class AssignmentForm implements OnInit {
     departmentId: new FormControl('', { nonNullable: true, validators: Validators.required }),
     positionId: new FormControl('', { nonNullable: true, validators: Validators.required }),
     managerId: new FormControl<string | null>(null),
+    workingScheduleId: new FormControl<string | null>(null),
     effectiveFrom: new FormControl(this.today(), {
       nonNullable: true,
       validators: Validators.required
@@ -43,6 +46,7 @@ export class AssignmentForm implements OnInit {
   constructor(
     private readonly assignmentService: EmploymentAssignmentService,
     private readonly employeeService: EmployeeService,
+    private readonly workingScheduleService: WorkingScheduleService,
     private readonly toastr: ToastrService
   ) {}
 
@@ -86,7 +90,7 @@ export class AssignmentForm implements OnInit {
     let completed = 0;
     const markComplete = () => {
       completed += 1;
-      if (completed === 2) this.loadingOptions = false;
+      if (completed === 3) this.loadingOptions = false;
     };
 
     this.assignmentService.getDepartments(this.companyId).subscribe({
@@ -103,6 +107,11 @@ export class AssignmentForm implements OnInit {
         );
         markComplete();
       },
+      error: error => { this.showOptionError(error); markComplete(); }
+    });
+
+    this.workingScheduleService.getDropDown(this.companyId).subscribe({
+      next: data => { this.workingSchedules = data; markComplete(); },
       error: error => { this.showOptionError(error); markComplete(); }
     });
   }

@@ -35,6 +35,10 @@
         <span class="icon-box date"><lucide-icon [img]="icons.CalendarDays" [size]="18"></lucide-icon></span>
         <div><span>Effective from</span><strong>{{ assignment.effectiveFrom | date: 'dd MMM yyyy' }}</strong></div>
       </div>
+      <div class="summary-item">
+        <span class="icon-box schedule"><lucide-icon [img]="icons.Clock" [size]="18"></lucide-icon></span>
+        <div><span>Working Schedule</span><strong>{{ assignment.workingScheduleName || 'Not assigned' }}</strong></div>
+      </div>
     </div>
   } @else {
     <div class="empty-state">

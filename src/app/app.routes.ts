@@ -96,6 +96,21 @@ export const routes: Routes = [
       },
             
       {
+        path: 'contracts',
+        canActivate: [permissionGuard], data: { permission: 'Contracts.View' },
+        loadComponent: () => import('./features/Contract/pages/contract-list/contract-list').then(m => m.ContractList)
+      },
+      {
+        path: 'contracts/add',
+        canActivate: [permissionGuard], data: { permission: 'Contracts.Create' },
+        loadComponent: () => import('./features/Contract/pages/contract-create/contract-create').then(m => m.ContractCreate)
+      },
+      {
+        path: 'contracts/update/:id',
+        canActivate: [permissionGuard], data: { permission: 'Contracts.Edit' },
+        loadComponent: () => import('./features/Contract/pages/contract-update/contract-update').then(m => m.ContractUpdate)
+      },
+      {
         path: 'structure-type',
         canActivate: [permissionGuard], data: { permission: 'StructureTypes.View' },
         loadComponent: () => import('./features/StructureType/pages/structure-type-list/structure-type-list').then(m => m.StructureTypeList)

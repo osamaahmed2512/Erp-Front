@@ -4,8 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ApiResponse } from '../../../shared/Models/api-response';
 import { BaseApiResponse } from '../../../shared/Models/base-api-response';
-import { DropDownDto } from '../../../shared/Models/drop-down-dto';
-import { SalaryStructureRule } from '../models/salary-structure-rule';
+import { AvailableSalaryRule, SalaryStructureRule } from '../models/salary-structure-rule';
 
 @Injectable({
   providedIn: 'root',
@@ -21,8 +20,8 @@ export class SalaryStructureRuleService {
     return this.http.get<BaseApiResponse<SalaryStructureRule[]>>(this.url(structureId));
   }
 
-  getAvailable(structureId: string): Observable<BaseApiResponse<DropDownDto[]>> {
-    return this.http.get<BaseApiResponse<DropDownDto[]>>(`${this.url(structureId)}/available`);
+  getAvailable(structureId: string): Observable<BaseApiResponse<AvailableSalaryRule[]>> {
+    return this.http.get<BaseApiResponse<AvailableSalaryRule[]>>(`${this.url(structureId)}/available`);
   }
 
   assign(structureId: string, salaryRuleId: string, companyId: string, isActive = true): Observable<ApiResponse> {
